@@ -1,0 +1,23 @@
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: PLACEHOLDER
+  namespace: PLACEHOLDER
+  labels:
+    managed-by: k8s-provision
+spec:
+  hard:
+    # CPU quotas
+    requests.cpu: "10"
+    limits.cpu: "20"
+    
+    # Memory quotas
+    requests.memory: 20Gi
+    limits.memory: 40Gi
+    
+    # Pod count quota
+    pods: "50"
+    
+    # Storage quotas
+    persistentvolumeclaims: "10"
+    requests.storage: 100Gi

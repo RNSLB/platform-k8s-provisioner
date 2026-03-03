@@ -1,0 +1,26 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: PLACEHOLDER
+  namespace: PLACEHOLDER
+  labels:
+    managed-by: k8s-provision
+spec:
+  # Apply to all pods in namespace
+  podSelector: {}
+  
+  # Policy types
+  policyTypes:
+  - Ingress
+  - Egress
+  
+  # Deny all ingress by default (no ingress rules defined)
+  # Deny all egress by default (no egress rules defined)
+  
+  # To allow traffic, teams add additional NetworkPolicy resources
+  # Example: Allow ingress from specific namespace
+  # ingress:
+  # - from:
+  #   - namespaceSelector:
+  #       matchLabels:
+  #         team: platform

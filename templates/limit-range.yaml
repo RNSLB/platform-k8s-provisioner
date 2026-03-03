@@ -1,0 +1,33 @@
+apiVersion: v1
+kind: LimitRange
+metadata:
+  name: PLACEHOLDER
+  namespace: PLACEHOLDER
+  labels:
+    managed-by: k8s-provision
+spec:
+  limits:
+  # Container limits
+  - type: Container
+    # Default resources if not specified
+    default:
+      cpu: 500m
+      memory: 512Mi
+    # Default requests if not specified
+    defaultRequest:
+      cpu: 250m
+      memory: 256Mi
+    # Maximum resources per container
+    max:
+      cpu: "2"
+      memory: 4Gi
+    # Minimum resources per container
+    min:
+      cpu: 100m
+      memory: 128Mi
+  
+  # Pod limits (sum of all containers)
+  - type: Pod
+    max:
+      cpu: "4"
+      memory: 8Gi

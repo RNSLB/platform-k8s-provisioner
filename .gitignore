@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+.Python
+venv/
+*.egg-info/
+
+# Generated manifests
+k8s-manifests/
+output/
+manifests/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
